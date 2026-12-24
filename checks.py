@@ -22,6 +22,7 @@ def find_same_tax_id(records):
 
     return problems, blank_ids
 
+
 WORDS_TO_REMOVE = ["pvt", "ltd", "private", "limited"]
 
 
