@@ -1,0 +1,8 @@
+id,name,group,unit,price
+ITEM-001,Rice Bag,Food,Bag,5000
+ITEM-002,Cooking Oil,Food,Litre,1500
+ITEM-003,Cotton Cloth,Textile,Metre,500
+ITEM-004,Silk Cloth,Textile,,2000
+ITEM-005,Medicine Box,Medicine,Box,150
+ITEM-006,School Bag,Stationery,Piece,
+ITEM-007,COOKING-OIL,Food,Litre,1500

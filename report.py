@@ -29,7 +29,7 @@ def make_report(checks):
 
     return {
         "result": status,
-        "scope": "customers, sales orders and sales invoices only",
+        "scope": "customers, suppliers, items, sales orders and sales invoices only",
         "critical_count": len(problems),
         "warning_count": len(warnings),
         "problems": problems[:MAX_SHOWN],

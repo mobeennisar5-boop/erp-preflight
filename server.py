@@ -1,15 +1,25 @@
 import csv
 from pathlib import Path
+from typing import Literal
 
 from mcp.server import MCPServer
 
 from checks import find_same_name, find_same_tax_id, find_similar_names
+from item_checks import find_items_without_price, find_missing_item_fields
 from line_checks import find_wrong_invoice_totals
 from match_checks import find_different_customers, find_missing_orders, find_over_invoiced_orders
 from missing_checks import find_missing_group_or_territory, find_missing_tax_id
 from report import make_report
 
 DATA_FOLDER = Path(__file__).parent / "data"
+
+FILES = {
+    "customer": "customers.csv",
+    "supplier": "suppliers.csv",
+    "item": "items.csv",
+}
+
+RecordType = Literal["customer", "supplier", "item"]
 
 mcp = MCPServer("ERP Preflight")
 
@@ -25,27 +35,44 @@ def read_csv(file_name):
 
 
 @mcp.tool()
-def find_duplicates() -> dict:
-    """Find customers that may be entered twice: same tax ID (D1), same name after cleaning (D2), or almost the same name (D3, warning only)."""
-    customers = read_csv("customers.csv")
-    tax_problems, blank_ids = find_same_tax_id(customers)
-    name_problems = find_same_name(customers)
+def find_duplicates(record_type: RecordType) -> dict:
+    """Find records that may be entered twice: same tax ID (D1, not for items), same name after cleaning (D2), or almost the same name (D3, warning only)."""
+    records = read_csv(FILES[record_type])
+    tax_problems = []
+    blank_ids = []
+
+    if record_type != "item":
+        tax_problems, blank_ids = find_same_tax_id(records)
+
     return {
-        "total_customers": len(customers),
-        "problems": tax_problems + name_problems,
-        "warnings": find_similar_names(customers),
+        "record_type": record_type,
+        "total_records": len(records),
+        "problems": tax_problems + find_same_name(records),
+        "warnings": find_similar_names(records),
         "skipped": {"rule": "D1", "reason": "tax ID is empty", "records": blank_ids},
     }
 
 
 @mcp.tool()
-def find_missing_fields() -> dict:
-    """Find customers with important empty fields: a company with no tax ID (M1), or no group or territory (M2, warning only)."""
-    customers = read_csv("customers.csv")
+def find_missing_fields(record_type: RecordType) -> dict:
+    """Find records with important empty fields: supplier or company customer with no tax ID (M1), customer with no group or territory (M2, warning only), item with no group or unit (M3), item with no price (M4, warning only)."""
+    records = read_csv(FILES[record_type])
+
+    if record_type == "customer":
+        problems = find_missing_tax_id(records)
+        warnings = find_missing_group_or_territory(records)
+    elif record_type == "supplier":
+        problems = find_missing_tax_id(records, skip_people=False)
+        warnings = []
+    else:
+        problems = find_missing_item_fields(records)
+        warnings = find_items_without_price(records)
+
     return {
-        "total_customers": len(customers),
-        "problems": find_missing_tax_id(customers),
-        "warnings": find_missing_group_or_territory(customers),
+        "record_type": record_type,
+        "total_records": len(records),
+        "problems": problems,
+        "warnings": warnings,
         "skipped": {"reason": "", "records": []},
     }
 
@@ -73,9 +100,13 @@ def match_modules() -> dict:
 def go_live_report() -> dict:
     """Run every check and say if the data is READY, NOT READY or INCOMPLETE for go-live. Use this when someone asks if the data is ready."""
     return make_report({
-        "find_duplicates": find_duplicates,
-        "find_missing_fields": find_missing_fields,
-        "match_modules": match_modules,
+        "customer duplicates": lambda: find_duplicates("customer"),
+        "supplier duplicates": lambda: find_duplicates("supplier"),
+        "item duplicates": lambda: find_duplicates("item"),
+        "customer missing fields": lambda: find_missing_fields("customer"),
+        "supplier missing fields": lambda: find_missing_fields("supplier"),
+        "item missing fields": lambda: find_missing_fields("item"),
+        "orders and invoices": match_modules,
     })
 
 

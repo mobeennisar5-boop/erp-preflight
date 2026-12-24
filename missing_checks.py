@@ -1,11 +1,11 @@
-def find_missing_tax_id(records):
+def find_missing_tax_id(records, skip_people=True):
     problems = []
 
     for record in records:
-        is_person = record["type"].strip().lower() == "individual"
-        has_no_tax_id = record["tax_id"].strip() == ""
+        if skip_people and record["type"].strip().lower() == "individual":
+            continue
 
-        if has_no_tax_id and not is_person:
+        if record["tax_id"].strip() == "":
             problems.append({"rule": "M1", "id": record["id"], "name": record["name"], "missing": ["tax_id"]})
 
     return problems
