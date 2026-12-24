@@ -4,6 +4,7 @@ from pathlib import Path
 from mcp.server import MCPServer
 
 from checks import find_same_name, find_same_tax_id, find_similar_names
+from match_checks import find_different_customers, find_missing_orders, find_over_invoiced_orders
 from missing_checks import find_missing_group_or_territory, find_missing_tax_id
 
 DATA_FOLDER = Path(__file__).parent / "data"
@@ -38,6 +39,22 @@ def find_missing_fields() -> dict:
         "total_customers": len(customers),
         "problems": find_missing_tax_id(customers),
         "warnings": find_missing_group_or_territory(customers),
+    }
+
+
+@mcp.tool()
+def match_modules() -> dict:
+    """Compare sales invoices with sales orders: order does not exist (X1), different customers (X2), or invoices add up to more than the order (X3)."""
+    orders = read_csv("orders.csv")
+    invoices = read_csv("invoices.csv")
+    no_order_ids = [invoice["id"] for invoice in invoices if invoice["order_id"] == ""]
+    return {
+        "total_orders": len(orders),
+        "total_invoices": len(invoices),
+        "problems": find_missing_orders(orders, invoices)
+        + find_different_customers(orders, invoices)
+        + find_over_invoiced_orders(orders, invoices),
+        "skipped": {"reason": "invoice has no order ID", "records": no_order_ids},
     }
 
 
