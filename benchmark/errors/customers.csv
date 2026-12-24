@@ -1,0 +1,72 @@
+id,name,tax_id,type,group,territory
+CUST-001,Blue Star Electronics,1000001-1,Company,Retail,Lahore
+CUST-002,Khan Brothers Motors,1000002-1,Company,Retail,Lahore
+CUST-003,Shah and Sons,1000003-1,Company,Retail,Lahore
+CUST-004,Pakistan Steel Works,1000004-1,Company,Retail,Lahore
+CUST-005,Jhelum Cement,1000005-1,Company,Retail,Lahore
+CUST-006,Rehman Traders,1000006-1,Company,Retail,Lahore
+CUST-007,Rehman Foods,1000007-1,Company,Retail,Lahore
+CUST-008,Rehman Textiles,1000008-1,Company,Retail,Lahore
+CUST-009,Rehman Pharmacy,1000009-1,Company,Retail,Lahore
+CUST-010,Rehman Electronics,1000010-1,Company,Retail,Lahore
+CUST-011,Chenab Traders,1000011-1,Company,Retail,Lahore
+CUST-012,Chenab Foods,1000012-1,Company,Retail,Lahore
+CUST-013,Chenab Textiles,1000013-1,Company,Retail,Lahore
+CUST-014,Chenab Pharmacy,1000014-1,Company,Retail,Lahore
+CUST-015,Chenab Electronics,1000015-1,Company,Retail,Lahore
+CUST-016,Neelum Traders,1000016-1,Company,Retail,Lahore
+CUST-017,Neelum Foods,1000017-1,Company,Retail,Lahore
+CUST-018,Neelum Textiles,1000018-1,Company,Retail,Lahore
+CUST-019,Neelum Pharmacy,1000019-1,Company,Retail,Lahore
+CUST-020,Neelum Electronics,1000020-1,Company,Retail,Lahore
+CUST-021,Margalla Traders,,Company,Retail,Lahore
+CUST-022,Margalla Foods,,Company,Retail,Lahore
+CUST-023,Margalla Textiles,,Company,Retail,Lahore
+CUST-024,Margalla Pharmacy,1000024-1,Company,,Lahore
+CUST-025,Margalla Electronics,1000025-1,Company,Retail,
+CUST-026,Karakoram Traders,1000026-1,Company,,Lahore
+CUST-027,Karakoram Foods,1000027-1,Company,Retail,Lahore
+CUST-028,Karakoram Textiles,1000028-1,Company,Retail,Lahore
+CUST-029,Karakoram Pharmacy,1000029-1,Company,Retail,Lahore
+CUST-030,Karakoram Electronics,1000030-1,Company,Retail,Lahore
+CUST-031,Shalimar Traders,1000031-1,Company,Retail,Lahore
+CUST-032,Shalimar Foods,1000032-1,Company,Retail,Lahore
+CUST-033,Shalimar Textiles,1000033-1,Company,Retail,Lahore
+CUST-034,Shalimar Pharmacy,1000034-1,Company,Retail,Lahore
+CUST-035,Shalimar Electronics,1000035-1,Company,Retail,Lahore
+CUST-036,Indus Traders,1000036-1,Company,Retail,Lahore
+CUST-037,Indus Foods,1000037-1,Company,Retail,Lahore
+CUST-038,Indus Textiles,1000038-1,Company,Retail,Lahore
+CUST-039,Indus Pharmacy,1000039-1,Company,Retail,Lahore
+CUST-040,Indus Electronics,1000040-1,Company,Retail,Lahore
+CUST-041,Khyber Traders,1000041-1,Company,Retail,Lahore
+CUST-042,Khyber Foods,1000042-1,Company,Retail,Lahore
+CUST-043,Khyber Textiles,1000043-1,Company,Retail,Lahore
+CUST-044,Khyber Pharmacy,1000044-1,Company,Retail,Lahore
+CUST-045,Khyber Electronics,1000045-1,Company,Retail,Lahore
+CUST-046,Makran Traders,1000046-1,Company,Retail,Lahore
+CUST-047,Makran Foods,1000047-1,Company,Retail,Lahore
+CUST-048,Makran Textiles,1000048-1,Company,Retail,Lahore
+CUST-049,Makran Pharmacy,1000049-1,Company,Retail,Lahore
+CUST-050,Makran Electronics,1000050-1,Company,Retail,Lahore
+CUST-051,Thar Traders,1000051-1,Company,Retail,Lahore
+CUST-052,Thar Foods,1000052-1,Company,Retail,Lahore
+CUST-053,Thar Textiles,1000053-1,Company,Retail,Lahore
+CUST-054,Thar Pharmacy,1000054-1,Company,Retail,Lahore
+CUST-055,Thar Electronics,1000055-1,Company,Retail,Lahore
+CUST-056,Swat Traders,1000056-1,Company,Retail,Lahore
+CUST-057,Swat Foods,1000057-1,Company,Retail,Lahore
+CUST-058,Swat Textiles,1000058-1,Company,Retail,Lahore
+CUST-059,Swat Pharmacy,1000059-1,Company,Retail,Lahore
+CUST-060,Swat Electronics,1000060-1,Company,Retail,Lahore
+CUST-061,Sunrise Bakers,10000101,Company,Retail,Lahore
+CUST-062,Mountain View Hotel,10000111,Company,Retail,Lahore
+CUST-063,Zam Zam Stationers,10000121,Company,Retail,Lahore
+CUST-064,CHENAB TEXTILES PVT. LTD.,9000064-9,Company,Retail,Lahore
+CUST-065,Chenab Pharmacy Private Limited,9000065-9,Company,Retail,Lahore
+CUST-066,Rahman Traders,9000066-9,Company,Retail,Lahore
+CUST-067,Bluestar Electronics,9000067-9,Company,Retail,Lahore
+CUST-068,Motors Khan Brothers,9000068-9,Company,Retail,Lahore
+CUST-069,Shah & Sons,9000069-9,Company,Retail,Lahore
+CUST-070,PSW,9000070-9,Company,Retail,Lahore
+CUST-071,Jhelum Cement Company,9000071-9,Company,Retail,Lahore

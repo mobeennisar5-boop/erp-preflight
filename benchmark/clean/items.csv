@@ -1,0 +1,33 @@
+id,name,group,unit,price
+ITEM-001,Ceiling Fan 56 Inch,General,Piece,100
+ITEM-002,Cotton Bedsheet Double,General,Piece,200
+ITEM-003,Red Notebook,General,Piece,300
+ITEM-004,Blue Notebook,General,Piece,400
+ITEM-005,Green Notebook,General,Piece,500
+ITEM-006,White Notebook,General,Piece,600
+ITEM-007,Black Notebook,General,Piece,700
+ITEM-008,Red Water Bottle,General,Piece,800
+ITEM-009,Blue Water Bottle,General,Piece,900
+ITEM-010,Green Water Bottle,General,Piece,1000
+ITEM-011,White Water Bottle,General,Piece,1100
+ITEM-012,Black Water Bottle,General,Piece,1200
+ITEM-013,Red Umbrella,General,Piece,1300
+ITEM-014,Blue Umbrella,General,Piece,1400
+ITEM-015,Green Umbrella,General,Piece,1500
+ITEM-016,White Umbrella,General,Piece,1600
+ITEM-017,Black Umbrella,General,Piece,1700
+ITEM-018,Red Helmet,General,Piece,1800
+ITEM-019,Blue Helmet,General,Piece,1900
+ITEM-020,Green Helmet,General,Piece,2000
+ITEM-021,White Helmet,General,Piece,2100
+ITEM-022,Black Helmet,General,Piece,2200
+ITEM-023,Red Curtain,General,Piece,2300
+ITEM-024,Blue Curtain,General,Piece,2400
+ITEM-025,Green Curtain,General,Piece,2500
+ITEM-026,White Curtain,General,Piece,2600
+ITEM-027,Black Curtain,General,Piece,2700
+ITEM-028,Red Pillow,General,Piece,2800
+ITEM-029,Blue Pillow,General,Piece,2900
+ITEM-030,Green Pillow,General,Piece,3000
+ITEM-031,White Pillow,General,Piece,3100
+ITEM-032,Black Pillow,General,Piece,3200
