@@ -7,6 +7,7 @@ from checks import find_same_name, find_same_tax_id, find_similar_names
 from line_checks import find_wrong_invoice_totals
 from match_checks import find_different_customers, find_missing_orders, find_over_invoiced_orders
 from missing_checks import find_missing_group_or_territory, find_missing_tax_id
+from report import make_report
 
 DATA_FOLDER = Path(__file__).parent / "data"
 
@@ -15,7 +16,12 @@ mcp = MCPServer("ERP Preflight")
 
 def read_csv(file_name):
     with open(DATA_FOLDER / file_name, encoding="utf-8-sig", newline="") as file:
-        return list(csv.DictReader(file))
+        records = list(csv.DictReader(file))
+
+    if len(records) == 0:
+        raise ValueError(f"{file_name} has no records")
+
+    return records
 
 
 @mcp.tool()
@@ -40,6 +46,7 @@ def find_missing_fields() -> dict:
         "total_customers": len(customers),
         "problems": find_missing_tax_id(customers),
         "warnings": find_missing_group_or_territory(customers),
+        "skipped": {"reason": "", "records": []},
     }
 
 
@@ -57,8 +64,19 @@ def match_modules() -> dict:
         + find_different_customers(orders, invoices)
         + find_over_invoiced_orders(orders, invoices)
         + find_wrong_invoice_totals(invoices, lines),
+        "warnings": [],
         "skipped": {"rule": "X1, X2, X3", "reason": "invoice has no order ID", "records": no_order_ids},
     }
+
+
+@mcp.tool()
+def go_live_report() -> dict:
+    """Run every check and say if the data is READY, NOT READY or INCOMPLETE for go-live. Use this when someone asks if the data is ready."""
+    return make_report({
+        "find_duplicates": find_duplicates,
+        "find_missing_fields": find_missing_fields,
+        "match_modules": match_modules,
+    })
 
 
 if __name__ == "__main__":
