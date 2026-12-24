@@ -3,7 +3,7 @@ from pathlib import Path
 
 from mcp.server import MCPServer
 
-from checks import find_same_tax_id
+from checks import find_same_name, find_same_tax_id
 
 DATA_FOLDER = Path(__file__).parent / "data"
 
@@ -17,10 +17,15 @@ def read_csv(file_name):
 
 @mcp.tool()
 def find_duplicates() -> dict:
-    """Find customers that have the same tax ID, which means they may be entered twice."""
+    """Find customers that may be entered twice: same tax ID (D1) or same name after cleaning (D2)."""
     customers = read_csv("customers.csv")
-    problems, blank_ids = find_same_tax_id(customers)
-    return {"checked": len(customers), "problems": problems, "not_checked": blank_ids}
+    tax_problems, blank_ids = find_same_tax_id(customers)
+    name_problems = find_same_name(customers)
+    return {
+        "checked": len(customers),
+        "problems": tax_problems + name_problems,
+        "not_checked": blank_ids,
+    }
 
 
 if __name__ == "__main__":

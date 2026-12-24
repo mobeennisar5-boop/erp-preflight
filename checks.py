@@ -21,3 +21,39 @@ def find_same_tax_id(records):
             problems.append({"rule": "D1", "tax_id": tax_id, "records": customers})
 
     return problems, blank_ids
+
+WORDS_TO_REMOVE = ["pvt", "ltd", "private", "limited"]
+
+
+def clean_name(name):
+    words = name.lower().replace(".", " ").split()
+    kept = []
+
+    for word in words:
+        if word not in WORDS_TO_REMOVE:
+            kept.append(word)
+
+    return " ".join(kept)
+
+
+def find_same_name(records):
+    groups = {}
+
+    for record in records:
+        name = clean_name(record["name"])
+
+        if name == "":
+            continue
+
+        if name not in groups:
+            groups[name] = []
+
+        groups[name].append({"id": record["id"], "name": record["name"]})
+
+    problems = []
+
+    for name, customers in groups.items():
+        if len(customers) > 1:
+            problems.append({"rule": "D2", "name": name, "records": customers})
+
+    return problems
