@@ -7,8 +7,11 @@ from server import mcp
 
 async def main():
     async with Client(mcp) as client:
-        result = await client.call_tool("find_duplicates", {})
-        print(result.content[0].text)
+        for tool_name in ["find_duplicates", "find_missing_fields"]:
+            result = await client.call_tool(tool_name, {})
+            print(tool_name)
+            print(result.content[0].text)
+            print()
 
 
 asyncio.run(main())
