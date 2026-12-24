@@ -1,4 +1,4 @@
-from checks import find_same_name, find_same_tax_id
+from checks import find_same_name, find_same_tax_id, find_similar_names
 
 
 def test_d1_ignores_dash():
@@ -45,3 +45,25 @@ def test_d2_different_names_are_not_duplicates():
     problems = find_same_name(records)
 
     assert problems == []
+
+
+def test_d3_finds_almost_same_names():
+    records = [
+        {"id": "C1", "name": "Al Noor Traders"},
+        {"id": "C2", "name": "Al-Noor Trader"},
+    ]
+
+    warnings = find_similar_names(records)
+
+    assert len(warnings) == 1
+
+
+def test_d3_ignores_different_names():
+    records = [
+        {"id": "C1", "name": "Ali Traders"},
+        {"id": "C2", "name": "Ali Traders Lahore"},
+    ]
+
+    warnings = find_similar_names(records)
+
+    assert warnings == []

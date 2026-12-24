@@ -1,3 +1,6 @@
+from difflib import SequenceMatcher
+
+
 def find_same_tax_id(records):
     groups = {}
     blank_ids = []
@@ -27,7 +30,7 @@ WORDS_TO_REMOVE = ["pvt", "ltd", "private", "limited"]
 
 
 def clean_name(name):
-    words = name.lower().replace(".", " ").split()
+    words = name.lower().replace(".", " ").replace("-", " ").split()
     kept = []
 
     for word in words:
@@ -58,3 +61,32 @@ def find_same_name(records):
             problems.append({"rule": "D2", "name": name, "records": customers})
 
     return problems
+
+
+SIMILAR_LIMIT = 0.90
+
+
+def find_similar_names(records):
+    warnings = []
+
+    for position, first in enumerate(records):
+        for second in records[position + 1:]:
+            first_name = clean_name(first["name"])
+            second_name = clean_name(second["name"])
+
+            if first_name == "" or second_name == "" or first_name == second_name:
+                continue
+
+            score = SequenceMatcher(None, first_name, second_name).ratio()
+
+            if score >= SIMILAR_LIMIT:
+                warnings.append({
+                    "rule": "D3",
+                    "similar_percent": round(score * 100),
+                    "records": [
+                        {"id": first["id"], "name": first["name"]},
+                        {"id": second["id"], "name": second["name"]},
+                    ],
+                })
+
+    return warnings
