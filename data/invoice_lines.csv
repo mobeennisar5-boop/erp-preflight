@@ -1,0 +1,9 @@
+invoice_id,item,qty,rate
+INV-001,Rice Bag,10,5000
+INV-002,Cooking Oil,20,1500
+INV-003,Cotton Cloth,60,500
+INV-003,Silk Cloth,10,2000
+INV-004,Cotton Cloth,80,500
+INV-005,Medicine Box,100,150
+INV-006,School Bag,10,1200.05
+INV-007,Rice Bag,1,4000
