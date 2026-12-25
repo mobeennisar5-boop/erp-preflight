@@ -5,6 +5,7 @@ from typing import Literal
 from mcp.server import MCPServer
 
 from checks import find_same_name, find_same_tax_id, find_similar_names
+from erpnext_report import compare_with_erpnext
 from item_checks import find_items_without_price, find_missing_item_fields
 from line_checks import find_wrong_invoice_totals
 from match_checks import find_different_customers, find_missing_orders, find_over_invoiced_orders
@@ -110,5 +111,25 @@ def go_live_report() -> dict:
     })
 
 
+@mcp.tool()
+def check_against_erpnext() -> dict:
+    """Before import, find customers, suppliers and items in the CSV files that already exist in live ERPNext: item code already used (CODE), same tax ID (D1), same name (D2) or almost the same name (D3, warning only). Always tell the user how many ERPNext records were compared. READY here does not cover the other checks in go_live_report."""
+    compared = {}
+
+    def check(record_type):
+        csv_records = read_csv(FILES[record_type])
+        result = compare_with_erpnext(csv_records, record_type)
+        compared[record_type] = result["compared"]
+        return result
+
+    report = make_report({
+        "customers in ERPNext": lambda: check("customer"),
+        "suppliers in ERPNext": lambda: check("supplier"),
+        "items in ERPNext": lambda: check("item"),
+    }, scope="customers, suppliers and items that already exist in ERPNext only")
+
+    return {**report, "compared": compared}
+
+
 if __name__ == "__main__":
-    mcp.run()
+    mcp.run()

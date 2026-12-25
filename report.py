@@ -1,7 +1,8 @@
 MAX_SHOWN = 50
+FULL_SCOPE = "customers, suppliers, items, sales orders and sales invoices only"
 
 
-def make_report(checks):
+def make_report(checks, scope=FULL_SCOPE):
     problems = []
     warnings = []
     skipped = []
@@ -29,11 +30,11 @@ def make_report(checks):
 
     return {
         "result": status,
-        "scope": "customers, suppliers, items, sales orders and sales invoices only",
+        "scope": scope,
         "critical_count": len(problems),
         "warning_count": len(warnings),
         "problems": problems[:MAX_SHOWN],
         "warnings": warnings[:MAX_SHOWN],
         "skipped": skipped,
         "not_checked": not_checked,
-    }
+    }

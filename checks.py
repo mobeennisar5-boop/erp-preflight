@@ -1,12 +1,16 @@
 from difflib import SequenceMatcher
 
 
+def clean_tax_id(tax_id):
+    return tax_id.replace("-", "").replace(" ", "")
+
+
 def find_same_tax_id(records):
     groups = {}
     blank_ids = []
 
     for record in records:
-        tax_id = record["tax_id"].strip().replace("-", "")
+        tax_id = clean_tax_id(record["tax_id"])
 
         if tax_id == "":
             blank_ids.append(record["id"])
@@ -89,4 +93,4 @@ def find_similar_names(records):
                     ],
                 })
 
-    return warnings
+    return warnings
