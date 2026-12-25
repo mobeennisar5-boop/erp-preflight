@@ -22,6 +22,20 @@ Python rules decide the result. The AI only explains it, so the same data always
 | `go_live_report` | Runs every check on the CSV files and gives one result |
 | `check_against_erpnext` | Compares the CSV files with live ERPNext and finds customers, suppliers and items that already exist there |
 
+## Example
+
+I asked Claude: "Use erp-preflight to check my data against ERPNext before import."
+
+The result was **NOT READY**. The tool compared 10 customers, 5 suppliers and 7 items from the sample files in `data` with 20 customers, 10 suppliers and 10 items in ERPNext, and found one problem:
+
+| Rule | In the CSV file | In ERPNext |
+|---|---|---|
+| CODE | ITEM-005, Medicine Box | ITEM-005, Office Chair |
+
+![ITEM-005 in ERPNext is an Office Chair](images/erpnext-item.jpg)
+
+When ERPNext was switched off, the same question gave **INCOMPLETE** and Claude said not to import yet.
+
 ## Rules
 
 | Rule | Level | What it finds |
