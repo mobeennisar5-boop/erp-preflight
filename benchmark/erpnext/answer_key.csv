@@ -1,0 +1,11 @@
+rule,csv_id,erpnext_id
+D1,CUST-010,Sunrise Bakers
+D1,CUST-011,Mountain View Hotel
+D2,CUST-002,KHAN BROTHERS MOTORS Pvt. Ltd.
+D2,CUST-005,Jhelum-Cement Limited
+D3,CUST-004,Pakistan Steel Work
+D1,SUPP-010,Falcon Logistics
+D2,SUPP-012,MARGALLA MILLS Pvt. Ltd.
+D2,ITEM-002,OLD-001
+D3,ITEM-001,OLD-002
+CODE,ITEM-005,ITEM-005
